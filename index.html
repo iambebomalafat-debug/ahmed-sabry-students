@@ -178,7 +178,7 @@
         </button>
         <button id="tab-girls" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
           <span>👩‍🎓 بنات</span>
-          <span id="count-girls" class="text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded-full">22</span>
+          <span id="count-girls" class="text-xs bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded-full">24</span>
         </button>
       </div>
 
@@ -204,7 +204,7 @@
           <span>💰</span>
         </div>
         <div id="kpi-revenue" class="text-lg sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0 ج.م</div>
-        <div id="kpi-revenue-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0 دافع × 60 ج.م</div>
+        <div id="kpi-revenue-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0 دافع • 0 VIP معفى</div>
       </div>
 
       <!-- Attendance -->
@@ -292,15 +292,15 @@
     <!-- Main Students Table -->
     <section id="table-section" class="print-card bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
       <div class="table-scroll-wrap">
-        <table class="w-full min-w-[780px] text-right border-collapse">
+        <table class="w-full min-w-[850px] text-right border-collapse">
           <thead>
             <tr id="table-head-row" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold border-b border-slate-200 dark:border-slate-700">
               <th class="py-2.5 px-1.5 text-center w-9">م</th>
-              <th class="sticky-name-th bg-slate-100 dark:bg-slate-800 py-2.5 px-2.5 min-w-[138px] sm:min-w-[170px]">اسم الطالب</th>
-              <th class="py-2.5 px-1.5 text-center min-w-[92px]">الحضور</th>
-              <th class="py-2.5 px-1.5 text-center min-w-[92px]">الواجب</th>
-              <th class="py-2.5 px-1.5 text-center min-w-[100px]">المذكرة</th>
-              <th class="py-2.5 px-1.5 text-center min-w-[78px]">الدفع</th>
+              <th class="sticky-name-th bg-slate-100 dark:bg-slate-800 py-2.5 px-2.5 min-w-[155px] sm:min-w-[185px]">اسم الطالب</th>
+              <th class="py-2.5 px-1.5 text-center min-w-[90px]">الحضور</th>
+              <th class="py-2.5 px-1.5 text-center min-w-[90px]">الواجب</th>
+              <th class="py-2.5 px-1.5 text-center min-w-[95px]">المذكرة</th>
+              <th class="py-2.5 px-1.5 text-center min-w-[130px]">الدفع / المبلغ</th>
               <th class="py-2.5 px-1.5 text-center min-w-[155px]">
                 <div>الامتحان</div>
                 <div id="th-exam-sub" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">(كلمات 15 / باقي 25 / 40)</div>
@@ -349,9 +349,19 @@
             <option value="girls">بنات</option>
           </select>
         </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">مرتبط بطالب/ـة آخر (إخوات / دفع مشترك)</label>
+          <select id="stu-linked-with" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+            <option value="">بدون ربط</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">مبلغ ثابت خاص بالطالب (اختياري — اتركه فارغاً للسعر العادي)</label>
+          <input id="stu-custom-fee" type="number" min="0" placeholder="مثال: 40" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        </div>
         <label class="flex items-center gap-2 cursor-pointer pt-1">
           <input id="stu-vip" type="checkbox" class="w-4 h-4 rounded accent-amber-500" />
-          <span class="text-sm font-bold">شارة VIP ⭐</span>
+          <span class="text-sm font-bold">شارة VIP ⭐ (معفى من الدفع تلقائياً)</span>
         </label>
         <div class="flex gap-2 pt-3">
           <button type="submit" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">حفظ</button>
@@ -458,7 +468,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
       { id: 'b10', name: 'مهند رمضان', group: 'boys', vip: false },
       { id: 'b11', name: 'يوسف الجميل', group: 'boys', vip: false },
       { id: 'b12', name: 'يوسف طارق', group: 'boys', vip: false },
-      // Girls (22)
+      // Girls (24) — linked sisters: فاطمة طه & هدى طه
       { id: 'g1', name: 'آية الله', group: 'girls', vip: false },
       { id: 'g2', name: 'آية محمد', group: 'girls', vip: false },
       { id: 'g3', name: 'توأم 1', group: 'girls', vip: false },
@@ -472,6 +482,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
       { id: 'g11', name: 'شروق أحمد سيد', group: 'girls', vip: true },
       { id: 'g12', name: 'شروق رجب', group: 'girls', vip: false },
       { id: 'g13', name: 'شهد عصام', group: 'girls', vip: true },
+      { id: 'g23', name: 'فاطمة طه', group: 'girls', vip: false, linkedWith: 'g24' },
       { id: 'g14', name: 'فرحة', group: 'girls', vip: true },
       { id: 'g15', name: 'مريم أحمد', group: 'girls', vip: false },
       { id: 'g16', name: 'ملك حسام', group: 'girls', vip: false },
@@ -479,6 +490,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
       { id: 'g18', name: 'منة الله', group: 'girls', vip: false },
       { id: 'g19', name: 'نور هاني', group: 'girls', vip: false },
       { id: 'g20', name: 'نيجار فيصل', group: 'girls', vip: false },
+      { id: 'g24', name: 'هدى طه', group: 'girls', vip: false, linkedWith: 'g23' },
       { id: 'g21', name: 'هنا محمد', group: 'girls', vip: false },
       { id: 'g22', name: 'يارا أحمد', group: 'girls', vip: false },
     ];
@@ -506,7 +518,26 @@ create policy "allow_all_anon" on public.tutoring_app_state
       };
     }
 
-    let state = loadState();
+    // Ensure فاطمة طه & هدى طه exist and are linked even when loading older saved state
+    function ensureLinkedSisters(st) {
+      if (!st || !Array.isArray(st.students)) return st;
+      let fatma = st.students.find(s => s.name.trim() === 'فاطمة طه');
+      let hoda = st.students.find(s => s.name.trim() === 'هدى طه');
+
+      if (!fatma) {
+        fatma = { id: 'g23', name: 'فاطمة طه', group: 'girls', vip: false };
+        st.students.push(fatma);
+      }
+      if (!hoda) {
+        hoda = { id: 'g24', name: 'هدى طه', group: 'girls', vip: false };
+        st.students.push(hoda);
+      }
+      if (!fatma.linkedWith) fatma.linkedWith = hoda.id;
+      if (!hoda.linkedWith) hoda.linkedWith = fatma.id;
+      return st;
+    }
+
+    let state = ensureLinkedSisters(loadState());
     let activeGroup = 'boys';
     let activeSession = state.sessions.includes('2026-12-23') ? '2026-12-23' : state.sessions[0];
     let searchQuery = '';
@@ -553,12 +584,56 @@ create policy "allow_all_anon" on public.tutoring_app_state
           hw: 'done',
           booklet: 'none',
           paid: false,
+          paidAmount: '', // custom amount for this session (blank = default/student customFee)
           vocab: '',
           rest: '',
           note: ''
         };
       }
       return state.records[date][studentId];
+    }
+
+    function getStudentPaidAmount(student, rec, defaultFee) {
+      if (student.vip) return 0;
+      if (!rec.paid) return 0;
+      if (rec.paidAmount !== '' && rec.paidAmount !== null && rec.paidAmount !== undefined && !isNaN(Number(rec.paidAmount))) {
+        return Number(rec.paidAmount);
+      }
+      if (student.customFee !== '' && student.customFee !== null && student.customFee !== undefined && !isNaN(Number(student.customFee))) {
+        return Number(student.customFee);
+      }
+      return Number(defaultFee) || 0;
+    }
+
+    function getLinkedStudent(student) {
+      if (!student || !student.linkedWith) return null;
+      return state.students.find(x => x.id === student.linkedWith) || null;
+    }
+
+    // Returns effective booklet status for a student on a given session date:
+    // Checks current date first, then walks backwards through earlier dates (<= date).
+    // If an earlier session has 'reserved' or 'received', it carries forward ONLY to later sessions.
+    function getEffectiveBooklet(studentId, date) {
+      const sorted = [...state.sessions].sort();
+      let effective = 'none';
+      let sinceDate = null;
+      let explicit = false;
+
+      for (const d of sorted) {
+        if (d > date) break;
+        const rec = state.records[d]?.[studentId];
+        if (rec && rec.booklet && rec.booklet !== 'none') {
+          effective = rec.booklet;
+          sinceDate = d;
+          explicit = (d === date);
+        } else if (d === date && rec && rec.booklet === 'none') {
+          // If explicitly set to 'none' on this date, only keep 'none' if no prior session set it
+          if (effective === 'none') {
+            explicit = true;
+          }
+        }
+      }
+      return { status: effective, sinceDate, explicit };
     }
 
     function sortStudentsArabic(list) {
@@ -664,14 +739,21 @@ create policy "allow_all_anon" on public.tutoring_app_state
       const fee = Number(meta.fee) || 0;
       const examTotalMax = Number(meta.examTotal) || 0;
 
-      let paidCount = 0, presentCount = 0, absentCount = 0, excusedCount = 0;
+      let paidCount = 0, vipCount = 0, revenueSum = 0;
+      let presentCount = 0, absentCount = 0, excusedCount = 0;
       let hwDone = 0, hwPartial = 0, hwMissed = 0;
       let bookletRes = 0, bookletRec = 0;
       let examSum = 0, examCount = 0;
 
       groupStudents.forEach(s => {
         const r = getRecord(activeSession, s.id);
-        if (r.paid) paidCount++;
+        if (s.vip) {
+          vipCount++;
+        } else if (r.paid) {
+          paidCount++;
+          revenueSum += getStudentPaidAmount(s, r, fee);
+        }
+
         if (r.att === 'present' || r.att === 'late') presentCount++;
         if (r.att === 'absent') absentCount++;
         if (r.att === 'excused') excusedCount++;
@@ -680,8 +762,9 @@ create policy "allow_all_anon" on public.tutoring_app_state
         if (r.hw === 'partial') hwPartial++;
         if (r.hw === 'missed') hwMissed++;
 
-        if (r.booklet === 'reserved') bookletRes++;
-        if (r.booklet === 'received') bookletRec++;
+        const bkEff = getEffectiveBooklet(s.id, activeSession);
+        if (bkEff.status === 'reserved') bookletRes++;
+        if (bkEff.status === 'received') bookletRec++;
 
         const hasVocab = r.vocab !== '' && r.vocab !== null;
         const hasRest = r.rest !== '' && r.rest !== null;
@@ -692,8 +775,8 @@ create policy "allow_all_anon" on public.tutoring_app_state
         }
       });
 
-      document.getElementById('kpi-revenue').textContent = `${paidCount * fee} ج.م`;
-      document.getElementById('kpi-revenue-sub').textContent = `${paidCount} دافع × ${fee} ج.م`;
+      document.getElementById('kpi-revenue').textContent = `${revenueSum} ج.م`;
+      document.getElementById('kpi-revenue-sub').textContent = `${paidCount} دافع • ${vipCount} VIP معفى`;
 
       document.getElementById('kpi-attendance').textContent = `${presentCount} / ${groupStudents.length}`;
       document.getElementById('kpi-attendance-sub').textContent = `غائب: ${absentCount} • مستأذن: ${excusedCount}`;
@@ -731,7 +814,23 @@ create policy "allow_all_anon" on public.tutoring_app_state
       }
     }
 
-    function renderMobileCards(filtered, examMax) {
+    function renderPaymentCellHTML(s, r, defaultFee, isMobileCard = false) {
+      if (s.vip) {
+        return `<div class="${isMobileCard ? 'py-1.5 px-2' : 'py-1 px-2'} rounded-lg border border-dashed border-amber-300 dark:border-amber-700/70 bg-amber-50/70 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-[11px] font-bold text-center select-none opacity-85" title="طالب VIP معفى من الدفع">معفى (VIP)</div>`;
+      }
+      const amtPlaceholder = (s.customFee !== '' && s.customFee !== null && s.customFee !== undefined) ? s.customFee : defaultFee;
+      const amtVal = (r.paidAmount !== '' && r.paidAmount !== null && r.paidAmount !== undefined) ? r.paidAmount : '';
+      return `
+        <div class="flex items-center ${isMobileCard ? 'gap-1.5' : 'justify-center gap-1'}">
+          <button onclick="togglePaid('${s.id}')" class="${isMobileCard ? 'flex-1 py-1.5' : 'w-14 sm:w-16 py-1'} px-1.5 rounded-lg border text-[11px] font-bold transition ${r.paid ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'}">
+            ${r.paid ? 'مدفوع ✓' : 'غير'}
+          </button>
+          <input type="number" min="0" value="${amtVal}" placeholder="${amtPlaceholder}" title="مبلغ مخصص (ج.م)" onchange="updatePaidAmount('${s.id}', this.value)" class="w-14 px-1 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center text-[11px] font-bold" />
+        </div>
+      `;
+    }
+
+    function renderMobileCards(filtered, examMax, defaultFee) {
       const container = document.getElementById('mobile-cards-container');
       container.innerHTML = '';
 
@@ -744,7 +843,11 @@ create policy "allow_all_anon" on public.tutoring_app_state
         const r = getRecord(activeSession, s.id);
         const att = attBadgeInfo(r.att);
         const hw = hwBadgeInfo(r.hw);
-        const bk = bookletBadgeInfo(r.booklet);
+        const bkEff = getEffectiveBooklet(s.id, activeSession);
+        const bk = bookletBadgeInfo(bkEff.status);
+        const bkTitle = bkEff.sinceDate && !bkEff.explicit ? ` title="من حصة ${formatDateLabel(bkEff.sinceDate)}"` : '';
+        const bkLabel = bkEff.sinceDate && !bkEff.explicit ? `${bk.short} (${formatDateLabel(bkEff.sinceDate).slice(0,5)})` : bk.short;
+        const linked = getLinkedStudent(s);
 
         const hasScore = (r.vocab !== '' && r.vocab !== null) || (r.rest !== '' && r.rest !== null);
         const totalScore = (Number(r.vocab) || 0) + (Number(r.rest) || 0);
@@ -766,6 +869,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
               <span class="text-slate-400 text-xs">${idx + 1}.</span>
               <span>${s.name}</span>
               ${s.vip ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-extrabold">VIP</span>' : ''}
+              ${linked ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 font-bold">🔗 ${linked.name}</span>` : ''}
             </button>
             <div class="flex items-center gap-1 shrink-0">
               <button onclick="openEditStudent('${s.id}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs" title="تعديل">✏️</button>
@@ -776,10 +880,8 @@ create policy "allow_all_anon" on public.tutoring_app_state
           <div class="grid grid-cols-2 gap-1.5">
             <button onclick="cycleAttendance('${s.id}')" class="py-1.5 px-2 rounded-xl border text-xs font-bold ${att.cls}">حضور: ${att.short}</button>
             <button onclick="cycleHomework('${s.id}')" class="py-1.5 px-2 rounded-xl border text-xs font-bold ${hw.cls}">واجب: ${hw.short}</button>
-            <button onclick="cycleBooklet('${s.id}')" class="py-1.5 px-2 rounded-xl border text-xs font-bold ${bk.cls}">مذكرة: ${bk.short}</button>
-            <button onclick="togglePaid('${s.id}')" class="py-1.5 px-2 rounded-xl border text-xs font-bold ${r.paid ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'}">
-              ${r.paid ? 'مدفوع ✓' : 'غير مدفوع'}
-            </button>
+            <button onclick="cycleBooklet('${s.id}')"${bkTitle} class="py-1.5 px-2 rounded-xl border text-xs font-bold ${bk.cls}">مذكرة: ${bkLabel}</button>
+            <div>${renderPaymentCellHTML(s, r, defaultFee, true)}</div>
           </div>
 
           <div class="flex items-center gap-1.5">
@@ -808,12 +910,13 @@ create policy "allow_all_anon" on public.tutoring_app_state
 
       const meta = getMeta(activeSession);
       const examMax = Number(meta.examTotal) || 1;
+      const defaultFee = Number(meta.fee) || 0;
       const tbody = document.getElementById('students-tbody');
       tbody.innerHTML = '';
 
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">لا توجد نتائج مطابقة.</td></tr>`;
-        renderMobileCards(filtered, examMax);
+        renderMobileCards(filtered, examMax, defaultFee);
         applyMobileViewMode();
         return;
       }
@@ -822,7 +925,11 @@ create policy "allow_all_anon" on public.tutoring_app_state
         const r = getRecord(activeSession, s.id);
         const att = attBadgeInfo(r.att);
         const hw = hwBadgeInfo(r.hw);
-        const bk = bookletBadgeInfo(r.booklet);
+        const bkEff = getEffectiveBooklet(s.id, activeSession);
+        const bk = bookletBadgeInfo(bkEff.status);
+        const bkTitle = bkEff.sinceDate && !bkEff.explicit ? ` title="من حصة ${formatDateLabel(bkEff.sinceDate)}"` : '';
+        const bkLabel = bkEff.sinceDate && !bkEff.explicit ? `${bk.short} <span class="text-[9px] opacity-75">(${formatDateLabel(bkEff.sinceDate).slice(0,5)})</span>` : bk.short;
+        const linked = getLinkedStudent(s);
 
         const hasScore = (r.vocab !== '' && r.vocab !== null) || (r.rest !== '' && r.rest !== null);
         const totalScore = (Number(r.vocab) || 0) + (Number(r.rest) || 0);
@@ -844,6 +951,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
             <button onclick="openHistoryDrawer('${s.id}')" class="text-right font-bold text-slate-800 dark:text-slate-100 hover:underline flex items-center gap-1 flex-wrap leading-snug">
               <span>${s.name}</span>
               ${s.vip ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-extrabold">VIP</span>' : ''}
+              ${linked ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 font-bold" title="مرتبط مع ${linked.name}">🔗 ${linked.name}</span>` : ''}
             </button>
           </td>
           <td class="py-2 px-1.5 text-center">
@@ -853,12 +961,10 @@ create policy "allow_all_anon" on public.tutoring_app_state
             <button onclick="cycleHomework('${s.id}')" class="w-20 sm:w-24 py-1 px-1.5 rounded-lg border text-[11px] font-bold transition ${hw.cls}">${hw.short}</button>
           </td>
           <td class="py-2 px-1.5 text-center">
-            <button onclick="cycleBooklet('${s.id}')" class="w-24 sm:w-28 py-1 px-1.5 rounded-lg border text-[11px] font-bold transition ${bk.cls}">${bk.short}</button>
+            <button onclick="cycleBooklet('${s.id}')"${bkTitle} class="w-24 sm:w-28 py-1 px-1.5 rounded-lg border text-[11px] font-bold transition ${bk.cls}">${bkLabel}</button>
           </td>
           <td class="py-2 px-1.5 text-center">
-            <button onclick="togglePaid('${s.id}')" class="w-16 sm:w-20 py-1 px-1.5 rounded-lg border text-[11px] font-bold transition ${r.paid ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 text-slate-500 border-slate-300 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'}">
-              ${r.paid ? 'مدفوع ✓' : 'غير'}
-            </button>
+            ${renderPaymentCellHTML(s, r, defaultFee, false)}
           </td>
           <td class="py-2 px-1.5 text-center">
             <div class="flex items-center justify-center gap-1">
@@ -880,7 +986,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
         tbody.appendChild(tr);
       });
 
-      renderMobileCards(filtered, examMax);
+      renderMobileCards(filtered, examMax, defaultFee);
       applyMobileViewMode();
     }
 
@@ -913,15 +1019,40 @@ create policy "allow_all_anon" on public.tutoring_app_state
 
     window.cycleBooklet = function(id) {
       const order = ['none', 'reserved', 'received'];
-      const r = getRecord(activeSession, id);
-      r.booklet = order[(order.indexOf(r.booklet) + 1) % order.length];
+      const curEff = getEffectiveBooklet(id, activeSession).status;
+      const nextStatus = order[(order.indexOf(curEff) + 1) % order.length];
+      const sorted = [...state.sessions].sort();
+      // Apply only to activeSession and all LATER sessions (never earlier sessions)
+      sorted.forEach(d => {
+        if (d >= activeSession) {
+          const rec = getRecord(d, id);
+          rec.booklet = nextStatus;
+        }
+      });
       saveState();
       renderTable();
     };
 
     window.togglePaid = function(id) {
+      const s = state.students.find(x => x.id === id);
+      if (!s || s.vip) return; // VIP is exempt from payment
       const r = getRecord(activeSession, id);
       r.paid = !r.paid;
+      saveState();
+      renderTable();
+    };
+
+    window.updatePaidAmount = function(id, val) {
+      const s = state.students.find(x => x.id === id);
+      if (!s || s.vip) return;
+      const r = getRecord(activeSession, id);
+      if (val === '' || val === null) {
+        r.paidAmount = '';
+      } else {
+        const num = Number(val);
+        r.paidAmount = isNaN(num) || num < 0 ? '' : num;
+        if (num > 0) r.paid = true;
+      }
       saveState();
       renderTable();
     };
@@ -945,8 +1076,12 @@ create policy "allow_all_anon" on public.tutoring_app_state
     window.openHistoryDrawer = function(studentId) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
+      const linked = getLinkedStudent(s);
       document.getElementById('drawer-student-name').textContent = s.name + (s.vip ? ' (VIP)' : '');
-      document.getElementById('drawer-student-meta').textContent = `مجموعة: ${s.group === 'boys' ? 'بنين' : 'بنات'} • سجل جميع الحصص`;
+      document.getElementById('drawer-student-meta').textContent =
+        `مجموعة: ${s.group === 'boys' ? 'بنين' : 'بنات'}` +
+        (linked ? ` • مرتبط مع: ${linked.name}` : '') +
+        ` • سجل جميع الحصص`;
 
       const body = document.getElementById('drawer-body');
       body.innerHTML = '';
@@ -958,16 +1093,28 @@ create policy "allow_all_anon" on public.tutoring_app_state
         const meta = getMeta(date);
         const att = attBadgeInfo(rec.att);
         const hw = hwBadgeInfo(rec.hw);
-        const bk = bookletBadgeInfo(rec.booklet);
+        const bkEff = getEffectiveBooklet(studentId, date);
+        const bk = bookletBadgeInfo(bkEff.status);
         const hasScore = (rec.vocab !== '' && rec.vocab !== null) || (rec.rest !== '' && rec.rest !== null);
         const total = (Number(rec.vocab) || 0) + (Number(rec.rest) || 0);
+        const paidAmt = getStudentPaidAmount(s, rec, meta.fee);
+
+        let payText = 'غير مدفوع';
+        let payCls = 'text-slate-400';
+        if (s.vip) {
+          payText = 'معفى (VIP)';
+          payCls = 'text-amber-600 dark:text-amber-400';
+        } else if (rec.paid) {
+          payText = `مدفوع (${paidAmt} ج.م)`;
+          payCls = 'text-emerald-600';
+        }
 
         const card = document.createElement('div');
         card.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-2 text-xs';
         card.innerHTML = `
           <div class="flex justify-between items-center font-extrabold">
             <span>الأربعاء ${formatDateLabel(date)}</span>
-            <span class="${rec.paid ? 'text-emerald-600' : 'text-slate-400'}">${rec.paid ? `مدفوع (${meta.fee} ج.م)` : 'غير مدفوع'}</span>
+            <span class="${payCls}">${payText}</span>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded border font-bold ${att.cls}">${att.label}</span>
@@ -1001,12 +1148,27 @@ create policy "allow_all_anon" on public.tutoring_app_state
     // =========================================================================
     // 6. STUDENT CRUD
     // =========================================================================
+    function populateLinkedSelect(excludeId) {
+      const sel = document.getElementById('stu-linked-with');
+      sel.innerHTML = '<option value="">بدون ربط</option>';
+      sortStudentsArabic(state.students).forEach(st => {
+        if (st.id === excludeId) return;
+        const opt = document.createElement('option');
+        opt.value = st.id;
+        opt.textContent = `${st.name} (${st.group === 'boys' ? 'بنين' : 'بنات'})`;
+        sel.appendChild(opt);
+      });
+    }
+
     function openStudentModal(editStudent = null) {
       document.getElementById('student-modal-title').textContent = editStudent ? 'تعديل بيانات الطالب' : 'إضافة طالب جديد';
       document.getElementById('stu-id').value = editStudent ? editStudent.id : '';
       document.getElementById('stu-name').value = editStudent ? editStudent.name : '';
       document.getElementById('stu-group').value = editStudent ? editStudent.group : activeGroup;
       document.getElementById('stu-vip').checked = editStudent ? editStudent.vip : false;
+      document.getElementById('stu-custom-fee').value = (editStudent && editStudent.customFee !== undefined && editStudent.customFee !== null) ? editStudent.customFee : '';
+      populateLinkedSelect(editStudent ? editStudent.id : null);
+      document.getElementById('stu-linked-with').value = (editStudent && editStudent.linkedWith) ? editStudent.linkedWith : '';
       const m = document.getElementById('student-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -1021,6 +1183,8 @@ create policy "allow_all_anon" on public.tutoring_app_state
       const s = state.students.find(x => x.id === id);
       if (!s) return;
       state.students = state.students.filter(x => x.id !== id);
+      // Clean up any link pointing to deleted student
+      state.students.forEach(x => { if (x.linkedWith === id) delete x.linkedWith; });
       saveState();
       renderTable();
       showToast(`تم حذف الطالب "${s.name}"`);
@@ -1081,7 +1245,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
           .single();
         if (error) throw error;
         if (data && data.data) {
-          state = data.data;
+          state = ensureLinkedSisters(data.data);
           saveState();
           renderAll();
           showToast('تم جلب البيانات من السحابة بنجاح ⬇️');
@@ -1098,19 +1262,24 @@ create policy "allow_all_anon" on public.tutoring_app_state
       const groupStudents = sortStudentsArabic(state.students.filter(s => s.group === activeGroup));
       const meta = getMeta(activeSession);
       const rows = [
-        ['م', 'اسم الطالب', 'VIP', 'الحضور', 'الواجب', 'المذكرة', 'دفع الحصة', 'درجة الكلمات', 'باقي الامتحان', 'المجموع', 'من', 'ملاحظات']
+        ['م', 'اسم الطالب', 'VIP', 'مرتبط مع', 'الحضور', 'الواجب', 'المذكرة', 'دفع الحصة', 'المبلغ المدفوع', 'درجة الكلمات', 'باقي الامتحان', 'المجموع', 'من', 'ملاحظات']
       ];
       groupStudents.forEach((s, i) => {
         const r = getRecord(activeSession, s.id);
+        const linked = getLinkedStudent(s);
         const total = (r.vocab !== '' || r.rest !== '') ? (Number(r.vocab) || 0) + (Number(r.rest) || 0) : '';
+        const paidAmt = getStudentPaidAmount(s, r, meta.fee);
+        const payStatus = s.vip ? 'معفى (VIP)' : (r.paid ? 'مدفوع' : 'غير مدفوع');
         rows.push([
           i + 1,
           s.name,
           s.vip ? 'VIP' : '',
+          linked ? linked.name : '',
           attBadgeInfo(r.att).label,
           hwBadgeInfo(r.hw).label,
-          bookletBadgeInfo(r.booklet).label,
-          r.paid ? `مدفوع (${meta.fee})` : 'غير مدفوع',
+          bookletBadgeInfo(getEffectiveBooklet(s.id, activeSession).status).label,
+          payStatus,
+          paidAmt,
           r.vocab,
           r.rest,
           total,
@@ -1133,21 +1302,26 @@ create policy "allow_all_anon" on public.tutoring_app_state
       const groupStudents = sortStudentsArabic(state.students.filter(s => s.group === activeGroup));
       const meta = getMeta(activeSession);
       const absent = [];
-      let paidCount = 0, recCount = 0, presentCount = 0;
+      let paidCount = 0, vipCount = 0, revenueSum = 0, recCount = 0, presentCount = 0;
 
       groupStudents.forEach(s => {
         const r = getRecord(activeSession, s.id);
         if (r.att === 'absent') absent.push(s.name);
         if (r.att === 'present' || r.att === 'late') presentCount++;
-        if (r.paid) paidCount++;
-        if (r.booklet === 'received') recCount++;
+        if (s.vip) {
+          vipCount++;
+        } else if (r.paid) {
+          paidCount++;
+          revenueSum += getStudentPaidAmount(s, r, meta.fee);
+        }
+        if (getEffectiveBooklet(s.id, activeSession).status === 'received') recCount++;
       });
 
       const text = [
         `📋 ملخص حصة الأربعاء ${formatDateLabel(activeSession)}`,
         `المجموعة: تالتة ثانوي (${activeGroup === 'boys' ? 'بنين' : 'بنات'})`,
         `✅ الحضور: ${presentCount} / ${groupStudents.length}`,
-        `💰 الإيراد: ${paidCount * (Number(meta.fee) || 0)} ج.م (${paidCount} طالب)`,
+        `💰 الإيراد: ${revenueSum} ج.م (${paidCount} دافع • ${vipCount} VIP معفى)`,
         `📚 مستلمو المذكرة: ${recCount}`,
         absent.length ? `❌ الغياب:\n- ${absent.join('\n- ')}` : `🎉 لا يوجد غياب اليوم!`
       ].join('\n');
@@ -1229,16 +1403,52 @@ create policy "allow_all_anon" on public.tutoring_app_state
       const name = document.getElementById('stu-name').value.trim();
       const group = document.getElementById('stu-group').value;
       const vip = document.getElementById('stu-vip').checked;
+      const linkedWith = document.getElementById('stu-linked-with').value || '';
+      const customFeeRaw = document.getElementById('stu-custom-fee').value;
+      const customFee = customFeeRaw === '' ? '' : Number(customFeeRaw);
       if (!name) return;
 
+      let targetId = id;
       if (id) {
         const s = state.students.find(x => x.id === id);
-        if (s) { s.name = name; s.group = group; s.vip = vip; }
+        if (s) {
+          // Clear previous reciprocal link if changed
+          if (s.linkedWith && s.linkedWith !== linkedWith) {
+            const prev = state.students.find(x => x.id === s.linkedWith);
+            if (prev && prev.linkedWith === s.id) delete prev.linkedWith;
+          }
+          s.name = name;
+          s.group = group;
+          s.vip = vip;
+          s.linkedWith = linkedWith || undefined;
+          s.customFee = customFee;
+          // If turned VIP, clear paid flag on current session
+          if (vip) {
+            const rec = getRecord(activeSession, s.id);
+            rec.paid = false;
+            rec.paidAmount = '';
+          }
+        }
         showToast('تم تعديل بيانات الطالب');
       } else {
-        state.students.push({ id: 's_' + Date.now(), name, group, vip });
+        targetId = 's_' + Date.now();
+        state.students.push({
+          id: targetId,
+          name,
+          group,
+          vip,
+          linkedWith: linkedWith || undefined,
+          customFee
+        });
         showToast('تمت إضافة الطالب بنجاح');
       }
+
+      // Make link two-way
+      if (linkedWith) {
+        const partner = state.students.find(x => x.id === linkedWith);
+        if (partner) partner.linkedWith = targetId;
+      }
+
       saveState();
       const m = document.getElementById('student-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
@@ -1323,7 +1533,7 @@ create policy "allow_all_anon" on public.tutoring_app_state
         try {
           const parsed = JSON.parse(reader.result);
           if (parsed && Array.isArray(parsed.students)) {
-            state = parsed;
+            state = ensureLinkedSisters(parsed);
             saveState();
             renderAll();
             showToast('تم استيراد البيانات بنجاح');
